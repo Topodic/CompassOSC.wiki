@@ -102,17 +102,14 @@ This will help you get an idea of what sorts of things are sent to each address,
 This address in particular receives a list of potion effects the player is currently under, along with strength, remaining duration, and particle toggle. Example:
 `["minecraft:invisibility", 0, 3422, false, "minecraft:water_breathing", 0, 9546, false, "minecraft:jump_boost", 0, 3477, false]`
 
-We don't need to worry about the extra values, just the potion effect IDs. To keep things simple, let's just check each index to see if it has the potion effect ID we're looking for. In particular, let's check if the player is under the effect of a Potion of Weakness:
+We don't need to worry about the extra values, just the potion effect IDs. To keep things simple, let's just check to see if it has the potion effect ID we're looking for. In particular, let's check if the player is under the effect of a Potion of Weakness:
 
 ```gdscript
 func on_message_received(address, arguments):
     if address == "/cpm/potion":
         Logging.write(str(arguments), Logging.MessageLevel.DEBUG)
-        for value in arguments:
-            if !(value is String): # Skip this if it's not an ID.
-                continue # Skips remaining code and goes to the next value in arguments.
-            if value == "minecraft:weakness":
-                Logging.write("Player is weak!")
+        if arguments.has("minecraft:weakness"):
+            Logging.write("Player is weak!")
 ```
 
 Load a Minecraft world and drink a Potion of Weakness. Then, run the CompassOSC project (`F5` in Godot) and something like this should appear in your console:
@@ -128,12 +125,9 @@ func on_message_received(address, arguments):
     if address == "/cpm/potion":
         Logging.write(str(arguments), Logging.MessageLevel.DEBUG)
         var player_has_weakness = false
-        for value in arguments:
-            if !(value is String): # Skip this if it's not an ID.
-                continue # Skips remaining code and goes to the next value in arguments.
-            if value == "minecraft:weakness":
-                Logging.write("Player is weak!")
-                player_has_weaknesss = true
+        if arguments.has("minecraft:weakness"):
+            Logging.write("Player is weak!")
+            player_has_weaknesss = true
 ```
 
 We can then send a message back to CPM via OSC using `send_message`. We could send it only if the player is affected, but let's always send it so it also sends `false` when the player *isn't* affected, and thus can turn off any animations it might enable when active:
@@ -143,12 +137,9 @@ func on_message_received(address, arguments):
     if address == "/cpm/potion":
         Logging.write(str(arguments), Logging.MessageLevel.DEBUG)
         var player_has_weakness = false
-        for value in arguments:
-            if !(value is String): # Skip this if it's not an ID.
-                continue # Skips remaining code and goes to the next value in arguments.
-            if value == "minecraft:weakness":
-                Logging.write("Player is weak!")
-                player_has_weakness = true
+        if arguments.has("minecraft:weakness"):
+            Logging.write("Player is weak!")
+            player_has_weakness = true
         send_message("weakness", player_has_weakness) # Will send to "/mynewmodule/weakness".
 ```
 
