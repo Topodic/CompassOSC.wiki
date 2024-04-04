@@ -192,7 +192,7 @@ Follow the instructions to select your module's folder and where you wish for th
 
 ![image](https://github.com/Topodic/CompassOSC/assets/43795565/cf2bfb7b-c20f-4b73-a3d3-b75e8d188dd5)
 
-With that, you've successfully created your first module. To use it in the standalone version of CompassOSC, drop it into a `modules` folder next to the main CompassOSC executable, creating the folder if it doesn't already exist, and run CompassOSC to ensure that the module is loaded. (I recommend running it with a command line so you have access to logging output.)
+With that, you've successfully created your first module. To use it in the standalone version of CompassOSC, drop the resulting `.pck` file into a `modules` folder next to the main CompassOSC executable, creating the folder if it doesn't already exist, and run CompassOSC to ensure that the module is loaded. (I recommend running it with a command line so you have access to logging output.)
 
 ![image](https://github.com/Topodic/CompassOSC/assets/43795565/b95b69d9-fb89-4bf1-bbdf-6a916ef9fde4)
 
