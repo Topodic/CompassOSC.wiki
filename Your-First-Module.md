@@ -97,7 +97,7 @@ func on_message_received(address, arguments):
     if address == "/cpm/potion":
         Logging.write(str(arguments), Logging.MessageLevel.DEBUG)
 ```
-This will help you get an idea of what sorts of things are sent to each address, or you can check the list I've compiled [here](https://topodic.neocities.org/mods/cpm_osc_message_list) on my website for most if not all messages CPM sends and examples of arguments it sends to each address.
+This will help you get an idea of what sorts of things are sent to each address, or you can check the list I've compiled [here](https://topodic.neocities.org/mods/cpm_osc_message_list) on my website for most if not all messages CPM sends and examples of arguments it sends to each address. If you find that some messages aren't appearing, ensure that you're using a saved player model - when playing normally without one applied, you may not receive all the possible messages.
 
 This address in particular receives a list of potion effects the player is currently under, along with strength, remaining duration, and particle toggle. Example:
 `["minecraft:invisibility", 0, 3422, false, "minecraft:water_breathing", 0, 9546, false, "minecraft:jump_boost", 0, 3477, false]`
